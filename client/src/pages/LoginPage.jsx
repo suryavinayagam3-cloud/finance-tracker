@@ -146,12 +146,23 @@ const LoginPage = () => {
           </button>
         </form>
 
-        {hasGoogleClientId && (
-          <div style={{ marginTop: '1.25rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem' }}>
-            <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>or</span>
+        <div style={{ marginTop: '1.25rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem' }}>
+          <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>or</span>
+          {hasGoogleClientId ? (
             <GoogleLogin onSuccess={handleGoogleSuccess} onError={() => setError('Google login failed')} />
-          </div>
-        )}
+          ) : (
+            <button
+              type="button"
+              className="btn btn-secondary"
+              style={{ width: '100%' }}
+              onClick={() =>
+                setError('Google OAuth is not configured yet. Add VITE_GOOGLE_CLIENT_ID in client/.env and GOOGLE_CLIENT_ID in server/.env.')
+              }
+            >
+              Continue with Google
+            </button>
+          )}
+        </div>
 
         <p style={{ textAlign: 'center', marginTop: '1.5rem', fontSize: '0.9rem', color: 'var(--text-muted)' }}>
           Don&apos;t have an account?{' '}
