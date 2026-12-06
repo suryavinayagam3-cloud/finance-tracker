@@ -47,10 +47,8 @@ const RegisterPage = () => {
     }
   };
 
-  const hasGoogleClientId = Boolean(
-    import.meta.env.VITE_GOOGLE_CLIENT_ID &&
-      !import.meta.env.VITE_GOOGLE_CLIENT_ID.includes('your_google_oauth')
-  );
+  const rawGoogleId = import.meta.env.VITE_GOOGLE_CLIENT_ID || import.meta.env.GOOGLE_CLIENT_ID;
+  const hasGoogleClientId = Boolean(rawGoogleId && !rawGoogleId.includes('your_google_oauth'));
 
   return (
     <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', padding: '1.5rem' }}>
