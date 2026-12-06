@@ -54,6 +54,15 @@ app.use(
 app.use(express.json());
 app.use(cookieParser());
 
+// Root route
+app.get('/', (req, res) => {
+  res.status(200).json({
+    status: 'ok',
+    message: 'Finance Tracker API is running',
+    health: '/api/health',
+  });
+});
+
 // Health check
 app.get('/api/health', async (req, res, next) => {
   try {
